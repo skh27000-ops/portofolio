@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Design for Gym — Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;900&display=swap');
+
+  :root{
+    --bg: #0d0e0f;
+    --bg-raise: #17181a;
+    --iron: #3a3d42;
+    --paper: #ece7dc;
+    --paper-dim: #a9a498;
+    --plate: #c9a227;
+    --plate-deep: #8f6f16;
+    --line: #2a2b2d;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'Archivo', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  a{color:inherit;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:8vh 6vw 6vh;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,162,39,0.05) 80px),
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,162,39,0.05) 80px);
+    pointer-events:none;
+  }
+
+  .eyebrow{
+    font-size:0.78rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--plate);
+    font-weight:600;
+    margin-bottom:2rem;
+    display:flex;
+    align-items:center;
+    gap:0.8rem;
+  }
+  .eyebrow::before{
+    content:"";
+    width:34px;
+    height:2px;
+    background:var(--plate);
+    display:inline-block;
+  }
+
+  .hero h1{
+    font-family:'Bebas Neue', sans-serif;
+    font-weight:400;
+    line-height:0.86;
+    letter-spacing:0.01em;
+    font-size:clamp(3.6rem, 11vw, 9.5rem);
+    color:var(--paper);
+    text-transform:uppercase;
+  }
+  .hero h1 .stroke{
+    -webkit-text-stroke:1.5px var(--paper);
+    color:transparent;
+  }
+  .hero h1 .accent{color:var(--plate);}
+
+  .hero-sub{
+    max-width:640px;
+    margin-top:2.2rem;
+    font-size:1.05rem;
+    line-height:1.65;
+    color:var(--paper-dim);
+    font-weight:400;
+  }
+  .hero-sub b{color:var(--paper); font-weight:600;}
+
+  .hero-meta{
+    margin-top:3.5rem;
+    display:flex;
+    gap:3rem;
+    flex-wrap:wrap;
+    border-top:1px solid var(--line);
+    padding-top:1.6rem;
+  }
+  .hero-meta div{display:flex; flex-direction:column; gap:0.3rem;}
+  .hero-meta .label{font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--paper-dim);}
+  .hero-meta .value{font-size:1.05rem; font-weight:700; color:var(--paper);}
+
+  /* ---------- GRID ---------- */
+  .work{
+    padding:9vh 6vw 4vh;
+  }
+
+  .work-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-bottom:4rem;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1.6rem;
+  }
+  .work-head h2{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  .work-head p{color:var(--paper-dim); font-size:0.92rem; max-width:340px;}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+    background:var(--line);
+  }
+
+  .card{
+    background:var(--bg);
+    display:flex;
+    flex-direction:column;
+  }
+
+  .frame{
+    position:relative;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    background:var(--bg-raise);
+  }
+  .frame img{
+    width:100%;
+    height:100%;
+    object-fit:contain; /* Changed from cover to contain to prevent cropping */
+    display:block;
+    filter:saturate(0.96);
+    transition:transform 0.6s cubic-bezier(.2,.7,.2,1), filter 0.6s;
+  }
+  .card:hover .frame img{
+    transform:scale(1.045);
+    filter:saturate(1.05);
+  }
+
+  .card figcaption{
+    padding:1.4rem 1.5rem 1.8rem;
+    border-top:1px solid var(--line);
+  }
+  .card .num{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.12em;
+    color:var(--plate);
+  }
+  .card h3{
+    margin-top:0.5rem;
+    font-size:1.05rem;
+    font-weight:700;
+    color:var(--paper);
+  }
+  .card p{
+    margin-top:0.5rem;
+    font-size:0.86rem;
+    line-height:1.55;
+    color:var(--paper-dim);
+  }
+
+  @media (max-width: 980px){
+    .grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width: 620px){
+    .grid{grid-template-columns:1fr;}
+    .hero{padding:10vh 6vw 5vh;}
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:8vh 6vw 6vh;
+    border-top:1px solid var(--line);
+    margin-top:4vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:2rem;
+  }
+  footer h2{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:clamp(2rem, 5vw, 3.4rem);
+    text-transform:uppercase;
+    max-width:520px;
+    line-height:0.95;
+  }
+  footer h2 span{color:var(--plate);}
+  .foot-meta{
+    display:flex;
+    flex-direction:column;
+    gap:0.4rem;
+    align-items:flex-end;
+    text-align:right;
+    color:var(--paper-dim);
+    font-size:0.85rem;
+  }
+  @media (max-width:620px){
+    .foot-meta{align-items:flex-start; text-align:left;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--plate);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="eyebrow">Portfolio — Graphic Design</div>
+  <h1>Social Media<br><span class="stroke">Design</span> for <span class="accent">Gym</span></h1>
+  <p class="hero-sub">
+    One year of visual identity and social media content for <b>Ares Gym</b> — schedules, pricing, 
+    promotions, and seasonal posts, designed to be understood in a single second of scrolling while 
+    remaining true to the gym's identity.
+  </p>
+  <div class="hero-meta">
+    <div><span class="label">Client</span><span class="value">Ares Gym</span></div>
+    <div><span class="label">Duration</span><span class="value">1 year</span></div>
+    <div><span class="label">Role</span><span class="value">Graphic Design — Social Media</span></div>
+    <div><span class="label">Deliverables</span><span class="value">12 pieces</span></div>
+  </div>
+</section>
+
+<section class="work">
+  <div class="work-head">
+    <h2>Selected Works</h2>
+    <p>Each piece was designed for real-world use: Instagram posts, stories, and in-gym displays.</p>
+  </div>
+  <div class="grid">
+    
+        <figure class="card" style="--i:1">
+          <div class="frame">
+            <img src="1.jpg" alt="weekly training program">
+          </div>
+          <figcaption>
+            <div class="num">01</div>
+            <h3>weekly training program</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:2">
+          <div class="frame">
+            <img src="2.jpg" alt="membership pricing-women">
+          </div>
+          <figcaption>
+            <div class="num">02</div>
+            <h3>membership pricing-women</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:3">
+          <div class="frame">
+            <img src="3.jpg" alt="membership pricing-men">
+          </div>
+          <figcaption>
+            <div class="num">03</div>
+            <h3>membership pricing-men</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:4">
+          <div class="frame">
+            <img src="4.jpg" alt="ramadan hours schedule">
+          </div>
+          <figcaption>
+            <div class="num">04</div>
+            <h3>ramadan hours schedule</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:5">
+          <div class="frame">
+            <img src="5.jpg" alt="ramadan greeting">
+          </div>
+          <figcaption>
+            <div class="num">05</div>
+            <h3>ramadan greeting</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:6">
+          <div class="frame">
+            <img src="6.jpg" alt="eid greeting">
+          </div>
+          <figcaption>
+            <div class="num">06</div>
+            <h3>eid greeting</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:7">
+          <div class="frame">
+            <img src="7.jpg" alt="women-only hours">
+          </div>
+          <figcaption>
+            <div class="num">07</div>
+            <h3>women-only hours</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:8">
+          <div class="frame">
+            <img src="8.jpg" alt="student discount">
+          </div>
+          <figcaption>
+            <div class="num">08</div>
+            <h3>student discount</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:9">
+          <div class="frame">
+            <img src="9.jpg" alt="coaching services">
+          </div>
+          <figcaption>
+            <div class="num">09</div>
+            <h3>coaching services</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:10">
+          <div class="frame">
+            <img src="10.jpg" alt="membership inclusions">
+          </div>
+          <figcaption>
+            <div class="num">10</div>
+            <h3>membership inclusions</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:11">
+          <div class="frame">
+            <img src="11.jpg" alt="friday hours">
+          </div>
+          <figcaption>
+            <div class="num">11</div>
+            <h3>friday hours</h3>
+          </figcaption>
+        </figure>
+
+        <figure class="card" style="--i:12">
+          <div class="frame">
+            <img src="12.jpg" alt="full weekly planning grid">
+          </div>
+          <figcaption>
+            <div class="num">12</div>
+            <h3>full weekly planning grid</h3>
+          </figcaption>
+        </figure>
+
+  </div>
+</section>
+
+<footer>
+  <h2>Ready to elevate <br><span>your brand?</span></h2>
+  <div class="foot-meta">
+    <span>Available for freelance projects</span>
+    <span>contact@portfolio.fr</span>
+  </div>
+</footer>
+</body>
+</html>
